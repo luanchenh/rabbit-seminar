@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: spring-boot-rabbitmq-demo
+  
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+  # Additional CORS configuration
+  web:
+    cors:
+      allowed-origins: "*"
+      allowed-methods: "*"
+      allowed-headers: "*"
+      allow-credentials: true
+
+server:
+  port: 8000
+  # Add servlet configuration
+  servlet:
+    context-path: /
+
+# Logging to help debug CORS issues
+logging:
+  level:
+    org.springframework.web.cors: DEBUG
+    root: INFO
